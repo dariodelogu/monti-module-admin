@@ -1,0 +1,1 @@
+<a href="<?=$link?>" title="<?=$title?>" class="btn btn-link text-start<?=!empty($active) ? ' active' : ''?>"<?=!empty($active) ? ' aria-current="page"' : ''?>><span class="me-2"><?=($icon ?? "")?></span><?=$title?></a>

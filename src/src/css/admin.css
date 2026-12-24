@@ -1,0 +1,406 @@
+/**
+ * Colors come from Bootstrap (data-bs-theme): here only its variables are used.
+ * Cards, tables, header and side menu stand out from the page with the tertiary background.
+ */
+
+/* The project Bootstrap is loaded after this file: these selectors are more specific than its ones */
+html:root {
+	--bs-body-font-size: 0.875rem;
+}
+
+label {
+	font-weight: bold;
+}
+
+/** CONTENT **/
+
+#side-navigation-content {
+	&.p-3 {
+		padding: 24px !important;
+	}
+
+	.admin-page-header {
+		margin-bottom: 20px;
+
+		h1 {
+			font-size: 1.625rem;
+			font-weight: 600;
+			margin: 0;
+		}
+	}
+
+	/* fields without the .form-control class */
+	input:not([type="checkbox"], [type="radio"], [type="submit"], [type="button"], .form-control, .select2-search__field),
+	select:not(.form-select),
+	textarea:not(.form-control, .select2-search__field) {
+		background-color: var(--bs-body-bg);
+		border: var(--bs-border-width) solid var(--bs-border-color);
+		border-radius: var(--bs-border-radius);
+		color: var(--bs-body-color);
+	}
+
+	.card {
+		--bs-card-bg: var(--bs-tertiary-bg);
+		--bs-card-border-radius: 12px;
+	}
+}
+
+/** TABLES: rounded like the cards, the ones written in the text editors are left as they are **/
+
+#side-navigation-content .table:not(.note-editable .table, .toastui-editor-contents table) {
+	--bs-table-bg: var(--bs-tertiary-bg);
+	border: 1px solid var(--bs-border-color-translucent);
+	border-radius: 12px;
+	border-collapse: separate;
+	border-spacing: 0;
+
+	thead th {
+		color: var(--bs-secondary-color);
+		font-size: 0.75rem;
+	}
+
+	/* the corner cells follow the border of the table */
+	> :first-child > tr:first-child {
+		> :first-child {
+			border-top-left-radius: 11px;
+		}
+
+		> :last-child {
+			border-top-right-radius: 11px;
+		}
+	}
+
+	> :last-child > tr:last-child {
+		> * {
+			border-bottom-width: 0;
+		}
+
+		> :first-child {
+			border-bottom-left-radius: 11px;
+		}
+
+		> :last-child {
+			border-bottom-right-radius: 11px;
+		}
+	}
+}
+
+/** TABLES (montiTable) **/
+
+#side-navigation-content {
+	.st-top-controls {
+		margin-bottom: 16px;
+
+		/* monti-table.css also gives the blocks of the top bar the box of the pagination buttons */
+		> div {
+			background-color: transparent;
+			border: 0;
+		}
+	}
+
+	.st-loader,
+	.st-pagination .st-pagination-btn,
+	.st-pagination-pages .st-pagination-page-to a {
+		background-color: var(--bs-body-bg);
+		border-color: var(--bs-border-color);
+	}
+
+	/* the last column holds the actions */
+	.st-wrapper {
+		td:last-child:not(:first-child) {
+			text-align: right;
+			white-space: nowrap;
+		}
+
+		th:last-child .st-thead-cell {
+			justify-content: flex-end;
+			gap: 8px;
+		}
+
+		td:last-child a:not(.btn) + a:not(.btn) {
+			margin-left: 12px;
+		}
+	}
+}
+
+/** SELECT2 **/
+
+#side-navigation-content .select2-container--bootstrap-5 .select2-selection,
+.swal2-popup .select2-container--bootstrap-5 .select2-selection,
+[data-bs-theme] .select2-container--bootstrap-5 .select2-dropdown,
+[data-bs-theme] .select2-container--bootstrap-5 .select2-dropdown .select2-search .select2-search__field {
+	background-color: var(--bs-body-bg);
+	border-color: var(--bs-border-color);
+	color: var(--bs-body-color);
+}
+
+/* the [data-bs-theme] prefix makes these rules win over the ones of the select2 theme, whatever the order of the stylesheets */
+[data-bs-theme] .select2-container--bootstrap-5 {
+
+	.select2-selection__rendered,
+	.select2-results__option {
+		color: var(--bs-body-color) !important;
+	}
+
+	.select2-results__option--highlighted,
+	.select2-results__option--selected {
+		background-color: var(--bs-primary-bg-subtle) !important;
+	}
+
+	/* as specific as the theme, which gives the choices of a multiple select a dark text */
+	.select2-selection--multiple .select2-selection__rendered .select2-selection__choice,
+	.select2-selection__choice {
+		background-color: var(--bs-tertiary-bg);
+		border-color: var(--bs-border-color);
+		color: var(--bs-body-color);
+	}
+}
+
+[data-bs-theme="dark"] .select2-container--bootstrap-5 {
+	.select2-selection--single {
+		filter: none;
+	}
+
+	.select2-selection__clear,
+	.select2-selection__choice__remove {
+		filter: invert(1);
+	}
+}
+
+/** TEXT EDITORS (the markdown one also has the dark stylesheet added by the template) **/
+
+#side-navigation-content {
+	.note-editor.note-frame,
+	.note-btn {
+		background-color: var(--bs-body-bg);
+		border-color: var(--bs-border-color);
+	}
+
+	.note-editing-area,
+	.note-editable,
+	.note-codable {
+		background-color: var(--bs-body-bg);
+		color: var(--bs-body-color);
+	}
+
+	.note-btn {
+		color: var(--bs-body-color);
+	}
+
+	.note-toolbar,
+	.note-statusbar {
+		background-color: var(--bs-tertiary-bg);
+		border-color: var(--bs-border-color);
+	}
+
+	.note-btn:hover,
+	.note-btn.active {
+		background-color: var(--bs-secondary-bg);
+	}
+}
+
+.note-dropdown-menu,
+.note-modal-content {
+	background-color: var(--bs-tertiary-bg) !important;
+	color: var(--bs-body-color) !important;
+}
+
+.note-dropdown-item:hover {
+	background-color: var(--bs-secondary-bg) !important;
+}
+
+[data-bs-theme="dark"] .toastui-editor-dark {
+	.toastui-editor-defaultUI,
+	.toastui-editor-main,
+	.toastui-editor-md-container,
+	.toastui-editor-ww-container {
+		background-color: var(--bs-body-bg);
+	}
+
+	.toastui-editor-defaultUI-toolbar,
+	.toastui-editor-md-tab-container,
+	.toastui-editor-mode-switch {
+		background-color: var(--bs-tertiary-bg);
+	}
+}
+
+/** DATE PICKER **/
+
+[data-bs-theme="dark"] {
+	.flatpickr-calendar,
+	.flatpickr-time {
+		background: var(--bs-tertiary-bg);
+		border-color: var(--bs-border-color);
+	}
+
+	.flatpickr-calendar {
+		.flatpickr-month,
+		.flatpickr-weekday,
+		.flatpickr-day,
+		.flatpickr-monthDropdown-months,
+		.flatpickr-prev-month,
+		.flatpickr-next-month,
+		.flatpickr-am-pm,
+		.flatpickr-time-separator,
+		input {
+			color: var(--bs-body-color);
+			fill: var(--bs-body-color);
+		}
+
+		.flatpickr-monthDropdown-months {
+			background: var(--bs-tertiary-bg);
+		}
+
+		.flatpickr-day.prevMonthDay,
+		.flatpickr-day.nextMonthDay {
+			color: var(--bs-secondary-color);
+		}
+
+		.flatpickr-day:hover {
+			background: var(--bs-secondary-bg);
+		}
+
+		.flatpickr-day.selected {
+			background: var(--bs-primary);
+			border-color: var(--bs-primary);
+		}
+	}
+}
+
+/** DIALOGS **/
+
+.swal2-popup {
+	background-color: var(--bs-body-bg) !important;
+	color: var(--bs-body-color) !important;
+}
+
+.swal2-title,
+.swal2-html-container {
+	color: inherit !important;
+}
+
+/* SweetAlert adds its own styles after this sheet. Toast notifications keep their layout */
+html .swal2-popup:not(.swal-notify-custom) {
+	.swal2-title {
+		font-size: 1.25rem;
+		text-align: left;
+		padding: 20px 56px 0 24px;
+	}
+
+	.swal2-html-container {
+		font-size: 1rem;
+		text-align: left;
+		margin: 16px 0 0;
+		padding: 0 24px;
+		/* dropdowns inside the content stay above the buttons */
+		z-index: 2;
+
+		label {
+			display: block;
+			margin-bottom: 4px;
+		}
+	}
+
+	/* without a title the content must start below the close button */
+	.swal2-title[style*="display: none"] ~ .swal2-html-container {
+		margin-top: 40px;
+	}
+}
+
+/** HEADER **/
+
+#side-navigation-main-header {
+	background-color: var(--bs-tertiary-bg);
+	border-bottom: 1px solid var(--bs-border-color);
+
+	a,
+	a:link,
+	a:hover,
+	a:visited,
+	button {
+		color: var(--bs-body-color);
+	}
+
+	button {
+		background-color: transparent;
+		min-height: 36px;
+		padding: 0 10px;
+	}
+
+	button:hover,
+	.dropdown-item:hover,
+	.dropdown-item.active {
+		background-color: var(--bs-primary-bg-subtle);
+	}
+
+	.dropdown-menu {
+		padding: 8px;
+	}
+
+	/* on small screens Bootstrap stacks the header menus and opens them inside the bar */
+	.navbar-nav {
+		flex-direction: row;
+
+		.dropdown-menu {
+			position: absolute;
+		}
+	}
+}
+
+/** SIDE MENU **/
+
+#side-navigation-aside {
+	background-color: var(--bs-tertiary-bg);
+	border-right: 1px solid var(--bs-border-color);
+
+	.btn,
+	a,
+	a:link,
+	a:hover,
+	a:visited {
+		color: var(--bs-body-color);
+	}
+
+	.btn-link:hover,
+	.btn-link.active {
+		background-color: var(--bs-primary-bg-subtle);
+	}
+
+	/* the open submenu has one outline around its title and its entries */
+	.open-submenu.expanded {
+		background-color: var(--bs-secondary-bg);
+		border: 1px solid var(--bs-border-color);
+		border-bottom: 0;
+		border-radius: 8px 8px 0 0 !important;
+
+		+ .actions-submenu {
+			background-color: transparent;
+			border: 1px solid var(--bs-border-color);
+			border-top: 0;
+			border-radius: 0 0 8px 8px;
+			padding: 6px;
+		}
+	}
+}
+
+.admin-logo-light,
+.admin-logo-dark {
+	max-height: 42px;
+}
+
+.admin-logo-dark,
+[data-bs-theme="dark"] .admin-logo-light {
+	display: none;
+}
+
+[data-bs-theme="dark"] .admin-logo-dark {
+	display: inline-block;
+}
+
+#aside-footer {
+	position: absolute;
+	left: 0px;
+	bottom: 0px;
+	width: 100%;
+	color: var(--bs-secondary-color);
+}
